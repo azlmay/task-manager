@@ -34,71 +34,71 @@ taskForm.addEventListener("submit", function (event) {
 });
 // ===== 4. Create one task element =====
 function createTaskElement(task) {
-    const li = document.createElement("li");
-    li.className = "task-item";
-    if (task.completed) {
-      li.classList.add("completed");
-    }
-  
-    // Checkbox
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.className = "task-checkbox";
-    checkbox.checked = task.completed;
-  
-    // Content box
-    const content = document.createElement("div");
-    content.className = "task-content";
-  
-    const textSpan = document.createElement("span");
-    textSpan.className = "task-text";
-    textSpan.textContent = task.text;
-  
-    const meta = document.createElement("div");
-    meta.className = "task-meta";
-  
-    const badge = document.createElement("span");
-    badge.className = "category-badge " + task.category.toLowerCase();
-    badge.textContent = task.category;
-    meta.appendChild(badge);
-  
-    if (task.dueDate) {
-      const dateSpan = document.createElement("span");
-      dateSpan.className = "task-date";
-      dateSpan.textContent = "📅 " + task.dueDate;
-      meta.appendChild(dateSpan);
-    }
-  
-    content.appendChild(textSpan);
-    content.appendChild(meta);
-  
-    // Delete button
-    const deleteBtn = document.createElement("button");
-    deleteBtn.className = "delete-btn";
-    deleteBtn.textContent = "🗑️";
-  
-    // Put everything inside li
-    li.appendChild(checkbox);
-    li.appendChild(content);
-    li.appendChild(deleteBtn);
-  
-    return li;
+  const li = document.createElement("li");
+  li.className = "task-item";
+  if (task.completed) {
+    li.classList.add("completed");
   }
-  
-  // ===== 5. Show all tasks on screen =====
-  function renderTasks() {
-    taskList.innerHTML = "";
-  
-    tasks.forEach(function (task) {
-      const li = createTaskElement(task);
-      taskList.appendChild(li);
-    });
-  
-    if (tasks.length === 0) {
-      emptyMessage.style.display = "block";
-    } else {
-      emptyMessage.style.display = "none";
-    }
+
+  // Checkbox
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.className = "task-checkbox";
+  checkbox.checked = task.completed;
+
+  // Content box
+  const content = document.createElement("div");
+  content.className = "task-content";
+
+  const textSpan = document.createElement("span");
+  textSpan.className = "task-text";
+  textSpan.textContent = task.text;
+
+  const meta = document.createElement("div");
+  meta.className = "task-meta";
+
+  const badge = document.createElement("span");
+  badge.className = "category-badge " + task.category.toLowerCase();
+  badge.textContent = task.category;
+  meta.appendChild(badge);
+
+  if (task.dueDate) {
+    const dateSpan = document.createElement("span");
+    dateSpan.className = "task-date";
+    dateSpan.textContent = "📅 " + task.dueDate;
+    meta.appendChild(dateSpan);
   }
-  
-  renderTasks();
+
+  content.appendChild(textSpan);
+  content.appendChild(meta);
+
+  // Delete button
+  const deleteBtn = document.createElement("button");
+  deleteBtn.className = "delete-btn";
+  deleteBtn.textContent = "🗑️";
+
+  // Put everything inside li
+  li.appendChild(checkbox);
+  li.appendChild(content);
+  li.appendChild(deleteBtn);
+
+  return li;
+}
+
+// ===== 5. Show all tasks on screen =====
+function renderTasks() {
+  taskList.innerHTML = "";
+
+  tasks.forEach(function (task) {
+    const li = createTaskElement(task);
+    taskList.appendChild(li);
+  });
+
+  if (tasks.length === 0) {
+    emptyMessage.style.display = "block";
+  } else {
+    emptyMessage.style.display = "none";
+  }
+}
+
+renderTasks();
