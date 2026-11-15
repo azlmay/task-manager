@@ -6,9 +6,11 @@ const dateInput = document.getElementById("date-input");
 const taskList = document.getElementById("task-list");
 const emptyMessage = document.getElementById("empty-message");
 const filterButtons = document.querySelectorAll(".filter-btn");
+const searchInput = document.getElementById("search-input");
 // ===== 2. Tasks array =====
 let tasks = [];
 let currentFilter = "all";
+let searchText = "";
 // ===== localStorage helpers =====
 function saveToLocalStorage() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -73,6 +75,11 @@ filterButtons.forEach(function (button) {
 
     renderTasks();
   });
+});
+// ===== Search =====
+searchInput.addEventListener("input", function () {
+  searchText = searchInput.value.trim().toLowerCase();
+  renderTasks();
 });
 
 // ===== 4. Create one task element =====
@@ -149,6 +156,12 @@ function renderTasks() {
   } else if (currentFilter === "completed") {
     visibleTasks = tasks.filter(function (task) {
       return task.completed;
+    });
+  }
+  // Apply search
+  if (searchText !== "") {
+    visibleTasks = visibleTasks.filter(function (task) {
+      return task.text.toLowerCase().includes(searchText);
     });
   }
 
