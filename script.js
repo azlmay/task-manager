@@ -8,6 +8,17 @@ const emptyMessage = document.getElementById("empty-message");
 
 // ===== 2. Tasks array =====
 let tasks = [];
+// ===== localStorage helpers =====
+function saveToLocalStorage() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function loadFromLocalStorage() {
+  const saved = localStorage.getItem("tasks");
+  if (saved) {
+    tasks = JSON.parse(saved);
+  }
+}
 
 // ===== 3. Add a new task =====
 taskForm.addEventListener("submit", function (event) {
@@ -125,6 +136,9 @@ function renderTasks() {
   } else {
     emptyMessage.style.display = "none";
   }
+  saveToLocalStorage();
 }
 
+// ===== Start the app =====
+loadFromLocalStorage();
 renderTasks();
