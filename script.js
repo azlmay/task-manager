@@ -32,6 +32,24 @@ taskForm.addEventListener("submit", function (event) {
   taskForm.reset();
   taskInput.focus();
 });
+// ===== Toggle complete =====
+function toggleTask(id) {
+  tasks.forEach(function (task) {
+    if (task.id === id) {
+      task.completed = !task.completed;
+    }
+  });
+  renderTasks();
+}
+
+// ===== Delete a task =====
+function deleteTask(id) {
+  tasks = tasks.filter(function (task) {
+    return task.id !== id;
+  });
+  renderTasks();
+}
+
 // ===== 4. Create one task element =====
 function createTaskElement(task) {
   const li = document.createElement("li");
@@ -76,6 +94,14 @@ function createTaskElement(task) {
   const deleteBtn = document.createElement("button");
   deleteBtn.className = "delete-btn";
   deleteBtn.textContent = "🗑️";
+  // Click events
+  checkbox.addEventListener("change", function () {
+    toggleTask(task.id);
+  });
+
+  deleteBtn.addEventListener("click", function () {
+    deleteTask(task.id);
+  });
 
   // Put everything inside li
   li.appendChild(checkbox);
