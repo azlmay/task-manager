@@ -5,9 +5,10 @@ const categoryInput = document.getElementById("category-input");
 const dateInput = document.getElementById("date-input");
 const taskList = document.getElementById("task-list");
 const emptyMessage = document.getElementById("empty-message");
-
+const filterButtons = document.querySelectorAll(".filter-btn");
 // ===== 2. Tasks array =====
 let tasks = [];
+let currentFilter = "all";
 // ===== localStorage helpers =====
 function saveToLocalStorage() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -60,6 +61,19 @@ function deleteTask(id) {
   });
   renderTasks();
 }
+// ===== Filter buttons =====
+filterButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    currentFilter = button.dataset.filter;
+
+    filterButtons.forEach(function (btn) {
+      btn.classList.remove("active");
+    });
+    button.classList.add("active");
+
+    renderTasks();
+  });
+});
 
 // ===== 4. Create one task element =====
 function createTaskElement(task) {
@@ -126,16 +140,34 @@ function createTaskElement(task) {
 function renderTasks() {
   taskList.innerHTML = "";
 
-  tasks.forEach(function (task) {
+  // Pick which tasks to show
+  let visibleTasks = tasks;
+  if (currentFilter === "active") {
+    visibleTasks = tasks.filter(function (task) {
+      return !task.completed;
+    });
+  } else if (currentFilter === "completed") {
+    visibleTasks = tasks.filter(function (task) {
+      return task.completed;
+    });
+  }
+
+  visibleTasks.forEach(function (task) {
     const li = createTaskElement(task);
     taskList.appendChild(li);
   });
 
+  // Empty message
   if (tasks.length === 0) {
+    emptyMessage.textContent = "No tasks yet. Add one above! 🎉";
+    emptyMessage.style.display = "block";
+  } else if (visibleTasks.length === 0) {
+    emptyMessage.textContent = "No tasks in this view.";
     emptyMessage.style.display = "block";
   } else {
     emptyMessage.style.display = "none";
   }
+
   saveToLocalStorage();
 }
 
