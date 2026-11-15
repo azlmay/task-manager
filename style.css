@@ -84,3 +84,143 @@ header {
   #task-form button:hover {
     background-color: #3729d6;
   }
+  /* ===== 6. Filter buttons ===== */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .filter-btn {
+    padding: 6px 16px;
+    border: 1px solid #ddd;
+    background-color: white;
+    color: #555;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .filter-btn:hover {
+    border-color: #4a3aff;
+    color: #4a3aff;
+  }
+  
+  .filter-btn.active {
+    background-color: #4a3aff;
+    border-color: #4a3aff;
+    color: white;
+  }
+  
+  /* ===== 7. Task list ===== */
+  #task-list {
+    list-style: none;
+  }
+  
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    transition: all 0.3s;
+  }
+  
+  .task-item:hover {
+    border-color: #d0ccff;
+    background-color: #fafaff;
+  }
+  
+  .task-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #4a3aff;
+  }
+  
+  .task-content {
+    flex: 1;
+  }
+  
+  .task-text {
+    font-size: 15px;
+  }
+  
+  .task-meta {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #888;
+  }
+  
+  /* Completed task */
+  .task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #aaa;
+  }
+  
+  .task-item.completed {
+    opacity: 0.7;
+  }
+  
+  /* ===== 8. Category badges ===== */
+  .category-badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  
+  .category-badge.work {
+    background-color: #e3f2fd;
+    color: #1565c0;
+  }
+  
+  .category-badge.personal {
+    background-color: #fce4ec;
+    color: #c2185b;
+  }
+  
+  .category-badge.study {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+  }
+  
+  /* ===== 9. Delete button ===== */
+  .delete-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: opacity 0.2s;
+  }
+  
+  .delete-btn:hover {
+    opacity: 1;
+  }
+  
+  /* ===== 10. Empty message ===== */
+  #empty-message {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+    font-size: 14px;
+  }
+  
+  /* ===== 11. Mobile ===== */
+  @media (max-width: 480px) {
+    .container {
+      padding: 20px;
+    }
+  
+    #task-form select,
+    #task-form input[type="date"],
+    #task-form button {
+      flex: 1 1 100%;
+    }
+  }
