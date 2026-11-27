@@ -1,358 +1,378 @@
 /* ===== 1. Reset ===== */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  /* ===== 2. Page background & font ===== */
-  body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background-color: #f0f2f5;
-    color: #333;
-    min-height: 100vh;
-    padding: 40px 16px;
-  }
-  
-  /* ===== 3. Center box ===== */
-  .container {
-    max-width: 600px;
-    margin: 0 auto;
-    background-color: white;
-    padding: 32px;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  }
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  /* ===== 4. Header ===== */
+/* ===== 2. Page background & font ===== */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+  padding: 40px 16px;
+}
+
+/* ===== 3. Center box ===== */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== 4. Header ===== */
 header {
-    text-align: center;
-    margin-bottom: 24px;
-  }
-  
-  header h1 {
-    font-size: 28px;
-    color: #4a3aff;
-    margin-bottom: 6px;
-  }
-  
-  header p {
-    font-size: 14px;
-    color: #777;
-  }
-  
-  /* ===== 5. Form ===== */
-  #task-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-  
-  #task-input {
-    flex: 1 1 100%;
-  }
-  
-  #task-form input,
-  #task-form select {
-    padding: 10px 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: inherit;
-  }
-  
-  #task-form input:focus,
-  #task-form select:focus {
-    outline: none;
-    border-color: #4a3aff;
-  }
-  
-  #task-form button {
-    flex: 1;
-    padding: 10px 16px;
-    background-color: #4a3aff;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-  
-  #task-form button:hover {
-    background-color: #3729d6;
-  }
-  /* ===== 6. Filter buttons ===== */
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 28px;
+  color: #4a3aff;
+  margin-bottom: 6px;
+}
+
+header p {
+  font-size: 14px;
+  color: #777;
+}
+
+/* ===== 5. Form ===== */
+#task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#task-input {
+  flex: 1 1 100%;
+}
+
+#task-form input,
+#task-form select {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+#task-form input:focus,
+#task-form select:focus {
+  outline: none;
+  border-color: #4a3aff;
+}
+
+#task-form button {
+  flex: 1;
+  padding: 10px 16px;
+  background-color: #4a3aff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#task-form button:hover {
+  background-color: #3729d6;
+}
+/* ===== 6. Filter buttons ===== */
 .filters {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-  
-  .filter-btn {
-    padding: 6px 16px;
-    border: 1px solid #ddd;
-    background-color: white;
-    color: #555;
-    border-radius: 20px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  
-  .filter-btn:hover {
-    border-color: #4a3aff;
-    color: #4a3aff;
-  }
-  
-  .filter-btn.active {
-    background-color: #4a3aff;
-    border-color: #4a3aff;
-    color: white;
-  }
-  
-  /* ===== 7. Task list ===== */
-  #task-list {
-    list-style: none;
-  }
-  
-  .task-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px;
-    margin-bottom: 10px;
-    border: 1px solid #eee;
-    border-radius: 10px;
-    transition: all 0.3s;
-  }
-  
-  .task-item:hover {
-    border-color: #d0ccff;
-    background-color: #fafaff;
-  }
-  
-  .task-content {
-    flex: 1;
-  }
-  
-  .task-text {
-    font-size: 15px;
-  }
-  
-  .task-meta {
-    display: flex;
-    gap: 10px;
-    margin-top: 4px;
-    font-size: 12px;
-    color: #888;
-  }
-  
-  .task-item.completed {
-    opacity: 0.7;
-  }
-  
-  /* ===== 8. Category badges ===== */
-  .category-badge {
-    padding: 2px 8px;
-    border-radius: 10px;
-    font-weight: 600;
-  }
-  
-  .category-badge.work {
-    background-color: #e3f2fd;
-    color: #1565c0;
-  }
-  
-  .category-badge.personal {
-    background-color: #fce4ec;
-    color: #c2185b;
-  }
-  
-  .category-badge.study {
-    background-color: #e8f5e9;
-    color: #2e7d32;
-  }
-  
-  /* ===== 9. Delete button ===== */
-  .delete-btn {
-    background: none;
-    border: none;
-    font-size: 16px;
-    cursor: pointer;
-    opacity: 0.4;
-    transition: opacity 0.2s;
-  }
-  
-  .delete-btn:hover {
-    opacity: 1;
-  }
-  
-  /* ===== 10. Empty message ===== */
-  #empty-message {
-    text-align: center;
-    color: #999;
-    padding: 20px;
-    font-size: 14px;
-  }
-  
-  /* ===== Search ===== */
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  padding: 6px 16px;
+  border: 1px solid #ddd;
+  background-color: white;
+  color: #555;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #4a3aff;
+  color: #4a3aff;
+}
+
+.filter-btn.active {
+  background-color: #4a3aff;
+  border-color: #4a3aff;
+  color: white;
+}
+
+/* ===== 7. Task list ===== */
+#task-list {
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+.task-item:hover {
+  border-color: #d0ccff;
+  background-color: #fafaff;
+}
+
+.task-content {
+  flex: 1;
+}
+
+.task-text {
+  font-size: 15px;
+}
+
+.task-meta {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #888;
+}
+
+.task-item.completed {
+  opacity: 0.7;
+}
+
+/* ===== 8. Category badges ===== */
+.category-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.category-badge.work {
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+
+.category-badge.personal {
+  background-color: #fce4ec;
+  color: #c2185b;
+}
+
+.category-badge.study {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* ===== 9. Delete button ===== */
+.delete-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+.delete-btn:hover {
+  opacity: 1;
+}
+
+/* ===== 10. Empty message ===== */
+#empty-message {
+  text-align: center;
+  color: #999;
+  padding: 20px;
+  font-size: 14px;
+}
+
+/* ===== Search ===== */
 #search-input {
-    width: 100%;
-    padding: 10px 12px;
-    margin-bottom: 16px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: inherit;
-    background-color: #fafafa;
-  }
-  
-  #search-input:focus {
-    outline: none;
-    border-color: #4a3aff;
-    background-color: white;
-  }
-  /* ===== Custom check button ===== */
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background-color: #fafafa;
+}
+
+#search-input:focus {
+  outline: none;
+  border-color: #4a3aff;
+  background-color: white;
+}
+/* ===== Custom check button ===== */
 .check-btn {
-    width: 22px;
-    height: 22px;
-    padding: 0;
-    border: 2px solid #c9c4ff;
-    border-radius: 50%;
-    background-color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    cursor: pointer;
-    transition: background-color 0.25s, border-color 0.25s, transform 0.15s;
-  }
-  
-  .check-btn:hover {
-    border-color: #4a3aff;
-  }
-  
-  .check-btn:active {
-    transform: scale(0.85);
-  }
-  
-  .check-btn svg {
-    width: 14px;
-    height: 14px;
-    fill: none;
-    stroke: white;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 24;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid #c9c4ff;
+  border-radius: 50%;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s, transform 0.15s;
+}
+
+.check-btn:hover {
+  border-color: #4a3aff;
+}
+
+.check-btn:active {
+  transform: scale(0.85);
+}
+
+.check-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: white;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+.task-item.completed .check-btn {
+  background-color: #4a3aff;
+  border-color: #4a3aff;
+}
+
+.task-item.completed .check-btn svg {
+  stroke-dashoffset: 0;
+}
+
+/* ===== Strike-through line ===== */
+.task-text {
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s;
+}
+
+.task-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 2px;
+  width: 0;
+  background-color: #aaa;
+}
+
+.task-item.completed .task-text {
+  color: #aaa;
+}
+
+.task-item.completed .task-text::after {
+  width: 100%;
+}
+
+/* ===== Delete icon ===== */
+.delete-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #999;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s;
+}
+
+.delete-btn:hover svg {
+  stroke: #e53935;
+}
+
+/* ===== Animations ===== */
+@keyframes draw-check {
+  from {
     stroke-dashoffset: 24;
   }
-  
-  .task-item.completed .check-btn {
-    background-color: #4a3aff;
-    border-color: #4a3aff;
-  }
-  
-  .task-item.completed .check-btn svg {
+  to {
     stroke-dashoffset: 0;
   }
-  
-  /* ===== Strike-through line ===== */
-  .task-text {
-    position: relative;
-    display: inline-block;
-    transition: color 0.3s;
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(1);
   }
-  
-  .task-text::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    height: 2px;
+  40% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes strike {
+  from {
     width: 0;
-    background-color: #aaa;
   }
-  
-  .task-item.completed .task-text {
-    color: #aaa;
-  }
-  
-  .task-item.completed .task-text::after {
+  to {
     width: 100%;
   }
-  
-  /* ===== Delete icon ===== */
-  .delete-btn svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: #999;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: stroke 0.2s;
-  }
-  
-  .delete-btn:hover svg {
-    stroke: #e53935;
-  }
-  
-  /* ===== Animations ===== */
-  @keyframes draw-check {
-    from { stroke-dashoffset: 24; }
-    to   { stroke-dashoffset: 0; }
-  }
-  
-  @keyframes check-pop {
-    0%   { transform: scale(1); }
-    40%  { transform: scale(1.25); }
-    100% { transform: scale(1); }
-  }
-  
-  @keyframes strike {
-    from { width: 0; }
-    to   { width: 100%; }
-  }
-  
-  @keyframes slide-in {
-    from { opacity: 0; transform: translateY(-12px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  
-  .task-item.just-completed .check-btn {
-    animation: check-pop 0.4s ease;
-  }
-  
-  .task-item.just-completed .check-btn svg {
-    animation: draw-check 0.35s ease 0.1s both;
-  }
-  
-  .task-item.just-completed .task-text::after {
-    animation: strike 0.4s ease 0.15s both;
-  }
-  
-  .task-item.just-added {
-    animation: slide-in 0.35s ease;
-  }
-  
-  .task-item.removing {
+}
+
+@keyframes slide-in {
+  from {
     opacity: 0;
-    transform: translateX(40px);
+    transform: translateY(-12px);
   }
-  /* ===== 11. Mobile ===== */
-  @media (max-width: 480px) {
-    .container {
-      padding: 20px;
-    }
-  
-    #task-form select,
-    #task-form input[type="date"],
-    #task-form button {
-      flex: 1 1 100%;
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+.task-item.just-completed .check-btn {
+  animation: check-pop 0.4s ease;
+}
+
+.task-item.just-completed .check-btn svg {
+  animation: draw-check 0.35s ease 0.1s both;
+}
+
+.task-item.just-completed .task-text::after {
+  animation: strike 0.4s ease 0.15s both;
+}
+
+.task-item.just-added {
+  animation: slide-in 0.35s ease;
+}
+
+.task-item.removing {
+  opacity: 0;
+  transform: translateX(40px);
+}
+/* ===== 11. Mobile ===== */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+  }
+
+  #task-form select,
+  #task-form input[type="date"],
+  #task-form button {
+    flex: 1 1 100%;
+  }
+}

@@ -200,7 +200,7 @@ function renderTasks() {
 
   // Empty message
   if (tasks.length === 0) {
-    emptyMessage.textContent = "No tasks yet. Add one above! 🎉";
+    emptyMessage.textContent = "No tasks yet. Add one above!";
     emptyMessage.style.display = "block";
   } else if (visibleTasks.length === 0) {
     emptyMessage.textContent = "No tasks in this view.";
