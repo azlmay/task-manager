@@ -28,7 +28,7 @@ Built as part of the **Datheon Full Stack Web Development Internship** (Task 2).
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/task-manager.git
+   git clone https://github.com/azlmay/task-manager.git
    ```
 2. Open the folder in VS Code.
 3. Right-click `index.html` and choose **Open with Live Server**
