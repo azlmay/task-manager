@@ -11,6 +11,8 @@ const searchInput = document.getElementById("search-input");
 let tasks = [];
 let currentFilter = "all";
 let searchText = "";
+let justAddedId = null;
+let justCompletedId = null;
 // ===== localStorage helpers =====
 function saveToLocalStorage() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -40,6 +42,7 @@ taskForm.addEventListener("submit", function (event) {
     completed: false,
   };
 
+  justAddedId = newTask.id;
   tasks.push(newTask);
   renderTasks();
 
@@ -47,10 +50,14 @@ taskForm.addEventListener("submit", function (event) {
   taskInput.focus();
 });
 // ===== Toggle complete =====
+// ===== Toggle complete =====
 function toggleTask(id) {
   tasks.forEach(function (task) {
     if (task.id === id) {
       task.completed = !task.completed;
+      if (task.completed) {
+        justCompletedId = id;
+      }
     }
   });
   renderTasks();
@@ -81,7 +88,6 @@ searchInput.addEventListener("input", function () {
   searchText = searchInput.value.trim().toLowerCase();
   renderTasks();
 });
-
 // ===== 4. Create one task element =====
 function createTaskElement(task) {
   const li = document.createElement("li");
@@ -89,12 +95,21 @@ function createTaskElement(task) {
   if (task.completed) {
     li.classList.add("completed");
   }
+  if (task.id === justAddedId) {
+    li.classList.add("just-added");
+  }
+  if (task.id === justCompletedId) {
+    li.classList.add("just-completed");
+  }
 
-  // Checkbox
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.className = "task-checkbox";
-  checkbox.checked = task.completed;
+  // Check button
+  const checkBtn = document.createElement("button");
+  checkBtn.className = "check-btn";
+  checkBtn.setAttribute("role", "checkbox");
+  checkBtn.setAttribute("aria-checked", task.completed);
+  checkBtn.setAttribute("aria-label", "Mark task as complete");
+  checkBtn.innerHTML =
+    '<svg viewBox="0 0 24 24"><polyline points="5 12 10 17 19 7"></polyline></svg>';
 
   // Content box
   const content = document.createElement("div");
@@ -125,18 +140,29 @@ function createTaskElement(task) {
   // Delete button
   const deleteBtn = document.createElement("button");
   deleteBtn.className = "delete-btn";
-  deleteBtn.textContent = "🗑️";
+  deleteBtn.setAttribute("aria-label", "Delete task");
+  deleteBtn.innerHTML =
+    '<svg viewBox="0 0 24 24">' +
+    '<polyline points="3 6 5 6 21 6"></polyline>' +
+    '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>' +
+    '<path d="M10 11v6M14 11v6"></path>' +
+    '<path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>' +
+    "</svg>";
+
   // Click events
-  checkbox.addEventListener("change", function () {
+  checkBtn.addEventListener("click", function () {
     toggleTask(task.id);
   });
 
   deleteBtn.addEventListener("click", function () {
-    deleteTask(task.id);
+    li.classList.add("removing");
+    setTimeout(function () {
+      deleteTask(task.id);
+    }, 300);
   });
 
   // Put everything inside li
-  li.appendChild(checkbox);
+  li.appendChild(checkBtn);
   li.appendChild(content);
   li.appendChild(deleteBtn);
 
@@ -169,6 +195,8 @@ function renderTasks() {
     const li = createTaskElement(task);
     taskList.appendChild(li);
   });
+  justAddedId = null;
+  justCompletedId = null;
 
   // Empty message
   if (tasks.length === 0) {
