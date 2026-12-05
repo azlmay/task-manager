@@ -84,6 +84,27 @@ header p {
 #task-form button:hover {
   background-color: #3729d6;
 }
+/* ===== Date field with floating label ===== */
+.date-field {
+  position: relative;
+  display: flex;
+}
+
+.date-field label {
+  position: absolute;
+  top: -8px;
+  left: 10px;
+  padding: 0 4px;
+  background-color: white;
+  font-size: 11px;
+  color: #888;
+  pointer-events: none;
+}
+
+.date-field input {
+  width: 100%;
+  min-height: 40px;
+}
 /* ===== 6. Filter buttons ===== */
 .filters {
   display: flex;
@@ -371,7 +392,7 @@ header p {
   }
 
   #task-form select,
-  #task-form input[type="date"],
+  .date-field,
   #task-form button {
     flex: 1 1 100%;
   }

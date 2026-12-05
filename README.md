@@ -3,7 +3,9 @@
 A responsive task management app built with vanilla HTML, CSS and JavaScript.
 Tasks are saved in the browser's localStorage, so they stay after a page reload.
 
-**🔗 Live Demo:** _coming soon_
+**🔗 Live Demo:** https://azlmay.github.io/task-manager/
+
+![Task Manager screenshot](screenshot.png)
 
 Built as part of the **Datheon Full Stack Web Development Internship** (Task 2).
 
