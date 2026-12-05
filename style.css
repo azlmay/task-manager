@@ -62,6 +62,11 @@ header p {
   font-family: inherit;
 }
 
+/* iPhone shows selects in grey by default */
+#task-form select {
+  background-color: white;
+}
+
 #task-form input:focus,
 #task-form select:focus {
   outline: none;
@@ -84,6 +89,7 @@ header p {
 #task-form button:hover {
   background-color: #3729d6;
 }
+
 /* ===== Date field with floating label ===== */
 .date-field {
   position: relative;
@@ -115,9 +121,34 @@ header p {
   text-align: left;
 }
 
-/* iPhone shows selects in grey by default */
-#task-form select {
+/* ===== 6. Filter buttons ===== */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  padding: 6px 16px;
+  border: 1px solid #ddd;
   background-color: white;
+  color: #555;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #4a3aff;
+  color: #4a3aff;
+}
+
+.filter-btn.active {
+  background-color: #4a3aff;
+  border-color: #4a3aff;
+  color: white;
 }
 
 /* ===== 7. Task list ===== */
@@ -143,10 +174,6 @@ header p {
 
 .task-content {
   flex: 1;
-}
-
-.task-text {
-  font-size: 15px;
 }
 
 .task-meta {
@@ -197,6 +224,21 @@ header p {
   opacity: 1;
 }
 
+.delete-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #999;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s;
+}
+
+.delete-btn:hover svg {
+  stroke: #e53935;
+}
+
 /* ===== 10. Empty message ===== */
 #empty-message {
   text-align: center;
@@ -205,7 +247,7 @@ header p {
   font-size: 14px;
 }
 
-/* ===== Search ===== */
+/* ===== 11. Search ===== */
 #search-input {
   width: 100%;
   padding: 10px 12px;
@@ -222,7 +264,8 @@ header p {
   border-color: #4a3aff;
   background-color: white;
 }
-/* ===== Custom check button ===== */
+
+/* ===== 12. Custom check button ===== */
 .check-btn {
   width: 22px;
   height: 22px;
@@ -267,10 +310,11 @@ header p {
   stroke-dashoffset: 0;
 }
 
-/* ===== Strike-through line ===== */
+/* ===== 13. Strike-through line ===== */
 .task-text {
   position: relative;
   display: inline-block;
+  font-size: 15px;
   transition: color 0.3s;
 }
 
@@ -292,23 +336,7 @@ header p {
   width: 100%;
 }
 
-/* ===== Delete icon ===== */
-.delete-btn svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: #999;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke 0.2s;
-}
-
-.delete-btn:hover svg {
-  stroke: #e53935;
-}
-
-/* ===== Animations ===== */
+/* ===== 14. Animations ===== */
 @keyframes draw-check {
   from {
     stroke-dashoffset: 24;
@@ -370,7 +398,8 @@ header p {
   opacity: 0;
   transform: translateX(40px);
 }
-/* ===== 11. Mobile ===== */
+
+/* ===== 15. Mobile ===== */
 @media (max-width: 480px) {
   .container {
     padding: 20px;
